@@ -42,12 +42,16 @@ namespace BookMetadataEnrichmentService.Controllers
             }
             else
             {
-                // Возвращаем 404, если книга не найдена, или 500 для внутренней ошибки.
+                // Возвращаем 404, если книга не найдена, или 500 с понятным сообщением
                 if (result.Message.Contains("found", StringComparison.OrdinalIgnoreCase))
                 {
                     return NotFound(result); // 404 Not Found
                 }
-                return StatusCode(500, result); // 500 Internal Server Error
+                else
+                {
+                    // Для других ошибок — 500 с сообщением
+                    return StatusCode(500, new EnrichmentResponse(false, $"Internal error: {result.Message}"));
+                }
             }
         }
     }

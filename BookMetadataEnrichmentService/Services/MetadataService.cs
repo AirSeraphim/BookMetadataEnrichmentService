@@ -73,7 +73,8 @@ namespace BookMetadataEnrichmentService.Services
                         }
                         else
                         {
-                            return new EnrichmentResponse(false, "No volume info available in the result.");
+                            // Даже если volumeInfo == null, мы всё равно можем вернуть Success = true, но с пустыми данными
+                            return new EnrichmentResponse(true, "Book found, but no detailed metadata available.", null);
                         }
                     }
                     else
